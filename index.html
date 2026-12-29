@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Koch Visuals — визуальный клиент для Minecraft</title>
+  <meta name="description" content="Koch Visuals — визуальный клиент для Minecraft в тёмно-зелёной палитре: собственный HUD, атмосферный свет, живые частицы и профили настроек.">
+  <meta name="theme-color" content="#04140c">
+  <meta property="og:title" content="Koch Visuals — Minecraft в глубоком зелёном">
+  <meta property="og:description" content="Свой HUD, атмосферный свет, живые частицы и профили настроек. Визуальный клиент для Minecraft.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+
+<header class="site-header" id="top">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="Koch Visuals — на главную">
+      <svg class="brand-mark" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true">
+        <rect x="1" y="1" width="38" height="38" rx="10" fill="#0b2417" stroke="#2fe17e" stroke-opacity=".55"/>
+        <path d="M20 7l11 6.2v11.6L20 31l-11-6.2V13.2z" fill="#17b25f"/>
+        <path d="M20 7l11 6.2L20 19.4 9 13.2z" fill="#3ef08a"/>
+        <path d="M20 19.4V31l-11-6.2V13.2z" fill="#0d7a41"/>
+        <path d="M20 31l11-6.2V13.2L20 19.4z" fill="#0a5c33"/>
+      </svg>
+      <span class="brand-name">Koch<em>Visuals</em></span>
+    </a>
+
+    <nav class="nav" id="nav" aria-label="Основная навигация">
+      <a href="#features">Возможности</a>
+      <a href="#gallery">Галерея</a>
+      <a href="#how">Как это работает</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+
+    <div class="header-actions">
+      <a class="btn btn-ghost btn-sm" href="https://github.com/Morro33/koch-visuals" target="_blank" rel="noopener">GitHub ↗</a>
+      <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero" aria-labelledby="hero-title">
+    <canvas class="hero-canvas" id="pixels" aria-hidden="true"></canvas>
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="badge reveal"><i class="dot" aria-hidden="true"></i>Визуальный клиент для Minecraft</span>
+        <h1 id="hero-title" class="reveal" style="--d:.06s">Minecraft в глубоком <em>зелёном</em>.</h1>
+        <p class="lead reveal" style="--d:.12s">Koch Visuals — визуальный слой, который делает игру выразительнее: собственный HUD, атмосферный свет, живые частицы и тонкая настройка под твой стиль. Без лишнего шума — только картинка, которая работает.</p>
+        <div class="hero-actions reveal" style="--d:.18s">
+          <a class="btn btn-primary" href="#features">Смотреть возможности</a>
+          <a class="btn btn-ghost" href="https://github.com/Morro33/koch-visuals" target="_blank" rel="noopener">Исходники на GitHub ↗</a>
+        </div>
+        <ul class="hero-ticks reveal" style="--d:.24s">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>Свой HUD без лишних панелей</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>Свет, туман и частицы</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>Профили под любой режим</li>
+        </ul>
+      </div>
+
+      <div class="hero-visual reveal" style="--d:.15s">
+        <div class="shot" id="shot">
+          <img src="assets/img/hero-world.jpg" alt="Тёмно-зелёный воксельный город-крепость с неоновой подсветкой в ночном мире" width="2720" height="1536" fetchpriority="high">
+          <div class="shot-shade" aria-hidden="true"></div>
+          <span class="chip chip-a"><i class="dot" aria-hidden="true"></i>Тема · Emerald Night</span>
+          <span class="chip chip-b"><i class="dot" aria-hidden="true"></i>Эффекты · вкл</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Koch Visuals</span><i>✦</i><span>Deep Green</span><i>✦</i><span>Атмосферный свет</span><i>✦</i><span>Свой HUD</span><i>✦</i><span>Живые частицы</span><i>✦</i><span>Профили настроек</span><i>✦</i><span>Забота о FPS</span><i>✦</i>
+      <span>Koch Visuals</span><i>✦</i><span>Deep Green</span><i>✦</i><span>Атмосферный свет</span><i>✦</i><span>Свой HUD</span><i>✦</i><span>Живые частицы</span><i>✦</i><span>Профили настроек</span><i>✦</i><span>Забота о FPS</span><i>✦</i>
+    </div>
+  </div>
+
+  <section class="section" id="features" aria-labelledby="features-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">Возможности</span>
+        <h2 id="features-title">Красота, которая не мешает игре</h2>
+        <p>Шесть направлений, из которых собирается твой визуальный стиль.</p>
+      </div>
+
+      <div class="cards">
+        <article class="card reveal" style="--d:.02s">
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18"/><path d="M7 13h4"/><path d="M7 16h7"/></svg>
+          </div>
+          <h3>Свой HUD</h3>
+          <p>Панели, координаты, здоровье и активные эффекты в едином стиле. Перетаскивай, меняй размер и скрывай всё лишнее.</p>
+        </article>
+
+        <article class="card reveal" style="--d:.08s">
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/></svg>
+          </div>
+          <h3>Свет и атмосфера</h3>
+          <p>Мягкие тени, объёмный туман и зелёные акценты. Мир становится глубже, а ночь — уютнее.</p>
+        </article>
+
+        <article class="card reveal" style="--d:.14s">
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg>
+          </div>
+          <h3>Живые частицы</h3>
+          <p>Искры, листья и светящиеся ореолы — тонко и по делу. Каждый эффект отключается одним переключателем.</p>
+        </article>
+
+        <article class="card reveal" style="--d:.2s">
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M5 4v6M5 14v6M12 4v2M12 10v10M19 4v10M19 18v2"/><circle cx="5" cy="12" r="2"/><circle cx="12" cy="8" r="2"/><circle cx="19" cy="16" r="2"/></svg>
+          </div>
+          <h3>Профили и конфиги</h3>
+          <p>Собери набор под PvP, выживание или стройку и переключайся между профилями в один клик.</p>
+        </article>
+
+        <article class="card reveal" style="--d:.26s">
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-5"/><circle cx="12" cy="17" r="1.6" fill="currentColor" stroke="none"/></svg>
+          </div>
+          <h3>Забота о FPS</h3>
+          <p>Умная загрузка эффектов и лёгкий рендер: красота не должна стоить кадров.</p>
+        </article>
+
+        <article class="card reveal" style="--d:.32s">
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18h1.5a2.5 2.5 0 0 0 0-5H12a2 2 0 0 1 0-4h3.5A5.5 5.5 0 0 0 21 6.7 9 9 0 0 0 12 3z"/><circle cx="7.5" cy="11.5" r="1" fill="currentColor" stroke="none"/><circle cx="10.5" cy="7.5" r="1" fill="currentColor" stroke="none"/><circle cx="15" cy="7.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </div>
+          <h3>Тёмно-зелёная тема</h3>
+          <p>Фирменная палитра Emerald Night: глубокий фон и светящиеся акценты. Цвета можно перенастроить под себя.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-gallery" id="gallery" aria-labelledby="gallery-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">Галерея</span>
+        <h2 id="gallery-title">Как это выглядит</h2>
+        <p>Атмосфера и детали — на кадрах ниже.</p>
+      </div>
+
+      <div class="gallery-grid">
+        <figure class="gallery-item reveal">
+          <div class="gallery-media">
+            <img src="assets/img/gallery-world.jpg" alt="Воксельная деревня на обрыве с тёплой зелёной подсветкой окон и парящих фонарей" width="2720" height="1536">
+          </div>
+          <figcaption>
+            <h3>Сумерки над деревней</h3>
+            <p>Атмосферный свет и мягкий туман: мир выглядит глубже, даже когда уже темнеет.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="gallery-item reveal" style="--d:.1s">
+          <div class="gallery-media">
+            <img src="assets/img/gallery-hud.jpg" alt="Сцена боя в тёмном храме с зелёными неоновыми рунами и светящимися частицами" width="2720" height="1536">
+          </div>
+          <figcaption>
+            <h3>Бой в древнем храме</h3>
+            <p>Живые частицы и выразительный HUD — в центре внимания остаётся движение.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="how" aria-labelledby="how-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">Как это работает</span>
+        <h2 id="how-title">Три шага до нового вида</h2>
+        <p>Без сложной настройки — всё понятно с первого запуска.</p>
+      </div>
+
+      <ol class="steps">
+        <li class="step reveal">
+          <span class="step-num" aria-hidden="true">01</span>
+          <h3>Скачай и запусти</h3>
+          <p>Одна установка, никаких лишних зависимостей. Koch Visuals подхватывает настройки с первого запуска.</p>
+        </li>
+        <li class="step reveal" style="--d:.08s">
+          <span class="step-num" aria-hidden="true">02</span>
+          <h3>Собери профиль</h3>
+          <p>HUD, эффекты и тема складываются в пресет. Переключайся между режимами в один клик.</p>
+        </li>
+        <li class="step reveal" style="--d:.16s">
+          <span class="step-num" aria-hidden="true">03</span>
+          <h3>Играй по-своему</h3>
+          <p>Настраивай всё на лету: эффекты меняются сразу, а игра остаётся отзывчивой.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">FAQ</span>
+        <h2 id="faq-title">Частые вопросы</h2>
+      </div>
+
+      <div class="faq reveal">
+        <details>
+          <summary>Что такое Koch Visuals?</summary>
+          <div class="faq-body"><p>Koch Visuals — визуальный клиент для Minecraft. Он меняет то, как игра выглядит: оформление HUD, свет и атмосфера, частицы, цветовые акценты и готовые профили настроек.</p></div>
+        </details>
+        <details>
+          <summary>Это читы?</summary>
+          <div class="faq-body"><p>Нет. Koch Visuals — исключительно визуальный слой: он не меняет механику игры, не даёт преимуществ в бою и не автоматизирует действия. Это оформление, а не чит.</p></div>
+        </details>
+        <details>
+          <summary>На каких версиях Minecraft работает?</summary>
+          <div class="faq-body"><p>Клиент рассчитан на современные версии Minecraft. Актуальный список поддерживаемых версий и сборок — в репозитории на GitHub.</p></div>
+        </details>
+        <details>
+          <summary>Не просадит ли это FPS?</summary>
+          <div class="faq-body"><p>Эффекты собраны так, чтобы быть лёгкими: каждый модуль можно отключить, а самые тяжёлые — снизить до минимума.</p></div>
+        </details>
+        <details>
+          <summary>Можно ли поменять цвета?</summary>
+          <div class="faq-body"><p>Да, тёмно-зелёная палитра — лишь тема по умолчанию. Акценты, прозрачность и насыщенность настраиваются под вас.</p></div>
+        </details>
+        <details>
+          <summary>Где скачать и как обновляться?</summary>
+          <div class="faq-body"><p>Релизы и исходники публикуются на GitHub. Обновления приходят вместе с новыми релизами репозитория.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-cta" aria-labelledby="cta-title">
+    <div class="container">
+      <div class="cta reveal">
+        <h2 id="cta-title">Глубокий зелёный уже ждёт</h2>
+        <p>Загляни в репозиторий Koch Visuals — исходники, релизы и планы развития.</p>
+        <a class="btn btn-primary btn-lg" href="https://github.com/Morro33/koch-visuals" target="_blank" rel="noopener">Открыть на GitHub ↗</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <a class="brand" href="#top">
+      <svg class="brand-mark" viewBox="0 0 40 40" width="28" height="28" aria-hidden="true">
+        <rect x="1" y="1" width="38" height="38" rx="10" fill="#0b2417" stroke="#2fe17e" stroke-opacity=".55"/>
+        <path d="M20 7l11 6.2v11.6L20 31l-11-6.2V13.2z" fill="#17b25f"/>
+        <path d="M20 7l11 6.2L20 19.4 9 13.2z" fill="#3ef08a"/>
+        <path d="M20 19.4V31l-11-6.2V13.2z" fill="#0d7a41"/>
+        <path d="M20 31l11-6.2V13.2L20 19.4z" fill="#0a5c33"/>
+      </svg>
+      <span class="brand-name">Koch<em>Visuals</em></span>
+    </a>
+    <p class="footer-note">Визуальный клиент для Minecraft · <span id="year">2026</span></p>
+    <div class="footer-links">
+      <a href="#features">Возможности</a>
+      <a href="#gallery">Галерея</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://github.com/Morro33/koch-visuals" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
